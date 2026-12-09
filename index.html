@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechNova Store | Mini E-Commerce App</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Top Announcement Bar -->
+    <div class="announcement-bar">
+        ✨ Free Express Delivery on orders above ₹2,999! Use code <strong>SAVE10</strong> for 10% OFF at checkout.
+    </div>
+
+    <!-- Sticky Navigation Header -->
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="brand">
+                <div class="brand-icon">🛍️</div>
+                <div>
+                    <h1>TechNova <span class="badge-store">STORE</span></h1>
+                </div>
+            </div>
+
+            <div class="search-wrapper">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="search-input" placeholder="Search gadgets, audio, accessories..." autocomplete="off">
+            </div>
+
+            <div class="nav-actions">
+                <button type="button" id="wishlist-filter-btn" class="icon-btn" title="View Wishlist">
+                    ❤️ <span id="wishlist-count" class="pill-count">0</span>
+                </button>
+                <button type="button" id="open-cart-btn" class="cart-trigger-btn">
+                    <span>🛒 Cart</span>
+                    <span id="cart-badge" class="cart-badge">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <span class="hero-tag">CURATED TECH & LIFESTYLE</span>
+            <h2>Upgrade Your Everyday Setup</h2>
+            <p>Explore premium audio, smart wearables, and workspace essentials with instant cart calculation and seamless modal checkout.</p>
+        </div>
+    </section>
+
+    <!-- Main Catalog Section -->
+    <main class="main-container">
+        <!-- Category Filters & Sorting -->
+        <div class="toolbar">
+            <div class="category-tabs" id="category-tabs">
+                <button type="button" class="cat-btn active" data-category="all">All Products</button>
+                <button type="button" class="cat-btn" data-category="Audio">Audio</button>
+                <button type="button" class="cat-btn" data-category="Wearables">Wearables</button>
+                <button type="button" class="cat-btn" data-category="Workspace">Workspace</button>
+                <button type="button" class="cat-btn" data-category="Accessories">Accessories</button>
+            </div>
+
+            <div class="sort-box">
+                <label for="sort-select">Sort by:</label>
+                <select id="sort-select">
+                    <option value="featured">Featured</option>
+                    <option value="price-low">Price: Low to High</option>
+                    <option value="price-high">Price: High to Low</option>
+                    <option value="rating">Top Rated</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Product Grid (Dynamically Rendered from JS Objects) -->
+        <section id="product-grid" class="product-grid">
+            <!-- Products injected here via script.js -->
+        </section>
+
+        <!-- Empty Search State -->
+        <div id="empty-catalog" class="empty-catalog hidden">
+            <div class="empty-emoji">🔎</div>
+            <h3>No matching products found</h3>
+            <p>Try clearing your search or switching to another category.</p>
+            <button type="button" id="reset-filters-btn" class="btn-secondary">Reset Filters</button>
+        </div>
+    </main>
+
+    <!-- Slide-Over Shopping Cart Drawer -->
+    <div id="cart-backdrop" class="backdrop hidden"></div>
+    <aside id="cart-drawer" class="cart-drawer" aria-label="Shopping Cart">
+        <div class="drawer-header">
+            <h3>Your Shopping Cart (<span id="drawer-item-count">0</span>)</h3>
+            <button type="button" id="close-cart-btn" class="close-btn" aria-label="Close Cart">✕</button>
+        </div>
+
+        <!-- Free Shipping Progress Bar -->
+        <div class="shipping-tracker">
+            <p id="shipping-msg">Add <strong>₹2,999</strong> more for FREE Express Shipping!</p>
+            <div class="shipping-bar-bg">
+                <div id="shipping-bar-fill" class="shipping-bar-fill"></div>
+            </div>
+        </div>
+
+        <!-- Cart Items Container -->
+        <div id="cart-items-list" class="cart-items-list">
+            <!-- Cart items rendered dynamically -->
+        </div>
+
+        <!-- Empty Cart State -->
+        <div id="empty-cart-view" class="empty-cart-view">
+            <div class="empty-cart-icon">🛒</div>
+            <h4>Your cart is empty</h4>
+            <p>Looks like you haven't added any items yet.</p>
+        </div>
+
+        <!-- Cart Summary & Promo Code Footer -->
+        <div id="cart-footer" class="drawer-footer hidden">
+            <div class="promo-row">
+                <input type="text" id="promo-input" placeholder="Promo code (try SAVE10)">
+                <button type="button" id="apply-promo-btn" class="btn-promo">Apply</button>
+            </div>
+            <p id="promo-feedback" class="promo-feedback"></p>
+
+            <div class="price-breakdown">
+                <div class="price-row">
+                    <span>Subtotal</span>
+                    <span id="subtotal-val">₹0</span>
+                </div>
+                <div class="price-row discount-row hidden" id="discount-row">
+                    <span>Discount (10%)</span>
+                    <span id="discount-val">-₹0</span>
+                </div>
+                <div class="price-row">
+                    <span>Shipping</span>
+                    <span id="shipping-val">₹99</span>
+                </div>
+                <div class="price-row total-row">
+                    <span>Total Amount</span>
+                    <span id="total-val">₹0</span>
+                </div>
+            </div>
+
+            <button type="button" id="proceed-checkout-btn" class="btn-checkout">
+                Proceed to Checkout →
+            </button>
+        </div>
+    </aside>
+
+    <!-- Modal Checkout Preview -->
+    <div id="checkout-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div>
+                    <span class="modal-badge">SECURE CHECKOUT PREVIEW</span>
+                    <h2 id="modal-title">Order Summary & Delivery</h2>
+                </div>
+                <button type="button" id="close-modal-btn" class="close-btn" aria-label="Close Modal">✕</button>
+            </div>
+
+            <!-- Checkout Form View -->
+            <form id="checkout-form" class="modal-body">
+                <div class="order-preview-box">
+                    <h4>Items in Your Order (<span id="modal-items-count">0</span>)</h4>
+                    <div id="modal-items-summary" class="modal-items-list"></div>
+                    <div class="modal-total-bar">
+                        <span>Payable Total:</span>
+                        <strong id="modal-final-total">₹0</strong>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="cust-name">Full Name *</label>
+                        <input type="text" id="cust-name" placeholder="e.g., Arya Shinde" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cust-email">Email Address *</label>
+                        <input type="email" id="cust-email" placeholder="e.g., arya@example.com" required>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="cust-address">Delivery Address *</label>
+                        <input type="text" id="cust-address" placeholder="Street, City, State, PIN Code" required>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="payment-method">Payment Method</label>
+                        <select id="payment-method">
+                            <option value="UPI / QR Instant Pay">UPI / QR Instant Pay</option>
+                            <option value="Credit / Debit Card">Credit / Debit Card</option>
+                            <option value="Cash on Delivery (COD)">Cash on Delivery (COD)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <p id="checkout-error" class="checkout-error"></p>
+
+                <div class="modal-actions">
+                    <button type="button" id="cancel-modal-btn" class="btn-secondary">Back to Cart</button>
+                    <button type="submit" class="btn-confirm-order">Confirm & Place Order ✓</button>
+                </div>
+            </form>
+
+            <!-- Order Success Confirmation View -->
+            <div id="order-success-view" class="order-success hidden">
+                <div class="success-checkmark">✓</div>
+                <h3>Order Placed Successfully!</h3>
+                <p>Thank you, <strong id="confirm-name">Customer</strong>! Your order <span id="order-id" class="order-id">#TN-8492</span> has been confirmed.</p>
+                <div class="receipt-card">
+                    <div><span>Items Ordered:</span> <strong id="receipt-count">0</strong></div>
+                    <div><span>Payment Mode:</span> <strong id="receipt-payment">UPI</strong></div>
+                    <div><span>Amount Paid:</span> <strong id="receipt-total">₹0</strong></div>
+                </div>
+                <button type="button" id="continue-shopping-btn" class="btn-checkout">Continue Shopping</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick View Product Details Modal -->
+    <div id="quickview-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+        <div class="modal-card quickview-card">
+            <button type="button" id="close-qv-btn" class="close-btn qv-close" aria-label="Close Preview">✕</button>
+            <div id="quickview-content" class="qv-body">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">Item added to cart!</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
